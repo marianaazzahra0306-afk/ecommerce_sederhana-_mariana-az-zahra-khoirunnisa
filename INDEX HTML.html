@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MerryVerse</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Times New Roman", serif;
+    }
+
+    body {
+      background: #f7f1eb;
+    }
+
+    /* HEADER */
+    header {
+      background: #c8a27a;
+      padding: 10px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo img {
+      height: 50px;
+      border-radius: 8px;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 12px;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      opacity: 0.8;
+    }
+
+    /* HERO */
+    .hero {
+      background: url(log.jpg) center/cover no-repeat;
+      height: 320px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero h1 {
+      background: rgba(255,255,255,0.6);
+      padding: 12px;
+      border-radius: 10px;
+      color: black;
+    }
+
+    .hero button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #a67c52;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    /* KATEGORI */
+    .kategori {
+      padding: 30px;
+      text-align: center;
+      background: #fffaf5;
+    }
+
+    /* PRODUK */
+    .produk {
+      padding: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fffaf5;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .card button {
+      background: #a67c52;
+      color: white;
+      border: none;
+      padding: 8px;
+      margin-top: 5px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    /* KERANJANG */
+    .keranjang {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      background: white;
+      padding: 15px;
+      width: 220px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .keranjang li {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .hapus-btn {
+      background: red;
+      color: white;
+      border: none;
+      padding: 2px 6px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #8b6b4f;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="logoss.png">
+  </div>
+
+  <nav>
+    <a href="#" onclick="scrollKe('home'); return false;">Home</a>
+    <a href="#" onclick="scrollKe('produk'); return false;">Produk</a>
+    <a href="#" onclick="scrollKe('kategori'); return false;">Kategori</a>
+    <a href="#" onclick="scrollKe('keranjang'); return false;">Keranjang</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="hero">
+  <div>
+    <h1>Selamat Datang di Toko Buku MerryVerse</h1>
+    <button onclick="scrollKe('produk')">Belanja Sekarang</button>
+  </div>
+</section>
+
+<!-- KATEGORI -->
+<section id="kategori" class="kategori">
+  <h2>Kategori Buku</h2>
+  <p>Novel</p>
+</section>
+
+<!-- PRODUK -->
+<section id="produk" class="produk">
+  <div class="card">
+    <img src="FOTO BANDUNG AFTER RAIN.jpg">
+    <h3>Bandung After Rain</h3>
+    <p>Rp 99.000</p>
+    <button onclick="tambahKeranjang('Bandung After Rain')">Tambah</button>
+  </div>
+
+  <div class="card">
+    <img src="FOTO CANTIK ITU LUKA.jpg">
+    <h3>Cantik Itu Luka</h3>
+    <p>Rp 100.000</p>
+    <button onclick="tambahKeranjang('Cantik Itu Luka')">Tambah</button>
+  </div>
+
+  <div class="card">
+    <img src="FOTO LAUT BERCERITA.png">
+    <h3>Laut Bercerita</h3>
+    <p>Rp 115.000</p>
+    <button onclick="tambahKeranjang('Laut Bercerita')">Tambah</button>
+  </div>
+
+  <div class="card">
+    <img src="FOTO PEREMPUAN YANG MENANGIS KEPADA BULAN HITAM.jpg">
+    <h3>Perempuan Menangis Kepada Bulan</h3>
+    <p>Rp 105.000</p>
+    <button onclick="tambahKeranjang('Perempuan')">Tambah</button>
+  </div>
+</section>
+
+<!-- KERANJANG -->
+<div id="keranjang" class="keranjang">
+  <h3>Keranjang</h3>
+  <ul id="listKeranjang"></ul>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>📞 0812-3456-7890</p>
+  <p>📧 merryverse@gmail.com</p>
+  <p>© 2026 MerryVerse</p>
+</footer>
+
+<script>
+  let keranjang = [];
+
+  function scrollKe(id) {
+    document.getElementById(id).scrollIntoView({
+      behavior: "smooth"
+    });
+  }
+
+  function tambahKeranjang(nama) {
+    keranjang.push(nama);
+    tampilkanKeranjang();
+  }
+
+  function hapusItem(index) {
+    keranjang.splice(index, 1);
+    tampilkanKeranjang();
+  }
+
+  function tampilkanKeranjang() {
+    let list = document.getElementById("listKeranjang");
+    list.innerHTML = "";
+
+    keranjang.forEach((item, index) => {
+      let li = document.createElement("li");
+      li.innerHTML = `${item} 
+      <button class="hapus-btn" onclick="hapusItem(${index})">X</button>`;
+      list.appendChild(li);
+    });
+  }
+</script>
+
+</body>
+</html>
